@@ -1,0 +1,480 @@
+/* ============================================================
+   RuangKita — Shared App Theme (Retro Pixel, layout jelas)
+   - Press Start 2P -> judul, label, tombol, header (aksen retro)
+   - VT323          -> body & data (diperbesar agar terbaca jelas)
+   ============================================================ */
+
+:root {
+  --indigo:   #5B4FE9;
+  --indigo-d: #3A2E5C;
+  --indigo-dd:#211a36;
+  --amber:    #FFB23E;
+  --emerald:  #3FD98A;
+  --cream:    #F4ECD6;
+  --ink:      #14111f;
+  --ink-2:    #1a1430;
+  --pink:     #ff5d8f;
+  --muted:    #b3abd6;
+  --line:     #3a2e5c;
+
+  --ok:    #3FD98A;
+  --warn:  #FFB23E;
+  --bad:   #ff5d8f;
+
+  --font-disp: "Press Start 2P", monospace;  /* aksen retro */
+  --font-body: "VT323", monospace;           /* data, diperbesar */
+
+  /* skala teks VT323 — dibesarkan agar jelas */
+  --t-base: 21px;
+  --t-lg:   24px;
+  --t-sm:   18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+html { background: var(--ink); overscroll-behavior: none; }
+body {
+  background: linear-gradient(var(--ink), #1d1733 60%, #2a1f48) fixed;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: var(--t-base);
+  line-height: 1.45;
+  -webkit-font-smoothing: none;
+  min-height: 100vh;
+  overscroll-behavior: none;
+}
+body[data-bg] { background: transparent; }
+
+/* layer background gambar — fixed div, tidak pernah putus saat scroll */
+.page-bg {
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+}
+.page-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(rgba(20,17,31,.5), rgba(20,17,31,.72));
+}
+
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 38px, rgba(91,79,233,.06) 38px 40px),
+    repeating-linear-gradient(90deg, transparent 0 38px, rgba(91,79,233,.06) 38px 40px);
+}
+
+img { image-rendering: pixelated; }
+a { color: var(--amber); text-decoration: none; }
+
+/* ============================================================
+   TYPOGRAPHY HELPERS
+   ============================================================ */
+.disp { font-family: var(--font-disp); letter-spacing: 1px; }
+.h-xl { font-family: var(--font-disp); font-size: clamp(20px,3.2vw,28px); letter-spacing: 1px; line-height: 1.5;
+        text-shadow: 2px 2px 0 var(--ink), 4px 4px 0 var(--indigo-dd); }
+.h-lg { font-family: var(--font-disp); font-size: 17px; letter-spacing: 1px; line-height: 1.5; }
+.h-md { font-family: var(--font-disp); font-size: 13px; letter-spacing: 1px; line-height: 1.6; }
+.h-sm { font-family: var(--font-disp); font-size: 10px; letter-spacing: 2px; line-height: 1.6; }
+.eyebrow { font-family: var(--font-disp); font-size: 10px; letter-spacing: 3px; color: var(--amber); }
+.muted { color: var(--muted); }
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 18px;
+  padding: 16px 24px;
+  background: var(--ink);
+  border-bottom: 4px solid var(--indigo);
+}
+.nav .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+.brand-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; color: var(--ink); background: var(--amber);
+  box-shadow: 3px 3px 0 var(--indigo-dd);
+}
+.brand-mark svg { width: 22px; height: 22px; stroke-width: 2.5; }
+.brand-name { font-family: var(--font-disp); font-size: 15px; letter-spacing: 1px; }
+.brand-name b { color: var(--amber); }
+
+.nav-links {
+  display: flex; align-items: center; gap: 6px;
+  position: absolute; left: 50%; transform: translateX(-50%);
+}
+.nav-link {
+  font-family: var(--font-disp); font-size: 10px; letter-spacing: 1px;
+  color: var(--cream); padding: 12px 14px; border: 2px solid transparent;
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer; background: none;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.nav-link svg { width: 15px; height: 15px; }
+.nav-link:hover { border-color: var(--indigo); background: var(--indigo-dd); }
+.nav-link.active { border-color: var(--amber); color: var(--amber); background: rgba(255,178,62,.08); }
+
+.nav-user {
+  display: flex; align-items: center; gap: 11px;
+  padding: 8px 12px; border: 2px solid var(--indigo); background: var(--indigo-dd);
+  margin-left: auto;
+}
+.avatar {
+  width: 34px; height: 34px; background: var(--emerald); color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-disp); font-size: 13px; box-shadow: 2px 2px 0 var(--ink);
+}
+.nav-user .who { display: flex; flex-direction: column; line-height: 1.2; }
+.nav-user .who b { font-size: 19px; }
+.nav-user .who small { font-size: 13px; color: var(--amber); font-family: var(--font-disp); letter-spacing: 1px; }
+
+.nav-toggle { display: none; background: none; border: 2px solid var(--indigo); color: var(--cream); padding: 9px; cursor: pointer; }
+.nav-toggle svg { width: 20px; height: 20px; }
+
+/* ============================================================
+   LAYOUT — lebih lega & terstruktur
+   ============================================================ */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 36px 24px 72px; }
+.page-head {
+  display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  margin-bottom: 30px; padding-bottom: 22px; border-bottom: 3px solid var(--amber);
+  box-shadow: 0 3px 0 var(--ink);
+}
+.page-head .crumb { font-family: var(--font-disp); font-size: 9px; letter-spacing: 2px; color: var(--amber); margin-bottom: 12px; text-shadow: 1px 1px 0 var(--ink); }
+.row { display: flex; gap: 20px; flex-wrap: wrap; }
+.grid { display: grid; gap: 20px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.col { flex: 1; min-width: 0; }
+@media (max-width: 900px) { .grid-3, .grid-4 { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 640px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+/* section title antar blok besar */
+.section-title {
+  font-family: var(--font-disp); font-size: 12px; letter-spacing: 2px; color: var(--cream);
+  display: flex; align-items: center; gap: 10px; margin: 8px 0 16px;
+}
+.section-title svg { width: 16px; height: 16px; color: var(--amber); }
+
+/* ============================================================
+   CARD / PANEL
+   ============================================================ */
+.card {
+  background: rgba(26,20,48,.92);
+  border: 3px solid var(--indigo);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 24px;
+}
+.card.flat { box-shadow: none; }
+.card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 20px; padding-bottom: 14px; border-bottom: 2px solid var(--line);
+}
+.card-title { font-family: var(--font-disp); font-size: 12px; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+.card-title svg { width: 18px; height: 18px; color: var(--amber); }
+
+/* stat card */
+.stat { display: flex; align-items: center; gap: 16px; }
+.stat .ic { width: 56px; height: 56px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--indigo-dd); border: 2px solid var(--indigo); flex: none; }
+.stat .ic svg { width: 28px; height: 28px; color: var(--amber); }
+.stat .num { font-family: var(--font-disp); font-size: 24px; line-height: 1.1; color: var(--cream); }
+.stat .lbl { font-size: 18px; color: var(--muted); margin-top: 6px; }
+.stat.ok .ic { border-color: var(--emerald); } .stat.ok .ic svg { color: var(--emerald); }
+.stat.warn .ic { border-color: var(--amber); }
+.stat.bad .ic { border-color: var(--pink); } .stat.bad .ic svg { color: var(--pink); }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  font-family: var(--font-disp); font-size: 11px; letter-spacing: 1px;
+  padding: 14px 17px; cursor: pointer; border: 3px solid var(--ink);
+  display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
+  transition: transform .08s steps(2), box-shadow .08s steps(2);
+  background: var(--indigo-d); color: var(--cream);
+  box-shadow: 4px 4px 0 var(--ink); line-height: 1.4;
+}
+.btn svg { width: 15px; height: 15px; }
+.btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn-primary { background: var(--amber); color: var(--ink); box-shadow: 4px 4px 0 var(--indigo-dd); }
+.btn-primary:hover { box-shadow: 6px 6px 0 var(--indigo-dd); }
+.btn-ok { background: var(--emerald); color: var(--ink); }
+.btn-bad { background: var(--pink); color: var(--ink); }
+.btn-sm { font-size: 9px; padding: 10px 12px; box-shadow: 3px 3px 0 var(--ink); }
+.btn-block { width: 100%; justify-content: center; }
+.btn-ghost { background: transparent; border-color: var(--indigo); }
+
+/* icon-only button */
+.icobtn { background: var(--indigo-dd); border: 2px solid var(--indigo); color: var(--cream);
+  width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: border-color .12s, color .12s; }
+.icobtn:hover { border-color: var(--amber); color: var(--amber); }
+.icobtn svg { width: 16px; height: 16px; }
+
+/* ============================================================
+   FORMS
+   ============================================================ */
+.field { margin-bottom: 20px; }
+.field > label { display: block; font-family: var(--font-disp); font-size: 10px; letter-spacing: 1px; color: var(--amber); margin-bottom: 10px; }
+.input, .select, .textarea {
+  width: 100%; font-family: var(--font-body); font-size: var(--t-lg); color: var(--cream);
+  background: var(--ink); border: 3px solid var(--indigo); padding: 12px 14px;
+  outline: none; transition: border-color .12s, box-shadow .12s;
+}
+.input:focus, .select:focus, .textarea:focus { border-color: var(--amber); box-shadow: 0 0 0 3px var(--indigo-dd); }
+.textarea { resize: vertical; min-height: 100px; line-height: 1.4; }
+.input::placeholder { color: #7d75a0; }
+.hint { font-size: var(--t-sm); color: var(--muted); margin-top: 8px; }
+.err { font-size: var(--t-sm); color: var(--pink); margin-top: 8px; display: none; }
+.field.invalid .input, .field.invalid .select { border-color: var(--pink); }
+.field.invalid .err { display: block; }
+.inline { display: flex; gap: 16px; flex-wrap: wrap; }
+.inline > * { flex: 1; min-width: 150px; }
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+.badge {
+  font-family: var(--font-disp); font-size: 9px; letter-spacing: 1px;
+  padding: 7px 10px; border: 2px solid var(--ink); display: inline-flex; align-items: center; gap: 6px;
+}
+.badge svg { width: 12px; height: 12px; }
+.badge-ok   { background: var(--emerald); color: var(--ink); }
+.badge-warn { background: var(--amber);   color: var(--ink); }
+.badge-bad  { background: var(--pink);    color: var(--ink); }
+.badge-info { background: var(--indigo);  color: var(--cream); }
+.badge-kelas{ background: var(--emerald); color: var(--ink); }
+.badge-lab  { background: var(--amber);   color: var(--ink); }
+
+/* ============================================================
+   TABLE — baris lebih tinggi & jelas
+   ============================================================ */
+.table-wrap { overflow-x: auto; border: 3px solid var(--indigo); box-shadow: 6px 6px 0 var(--ink); }
+table { width: 100%; border-collapse: collapse; background: var(--ink-2); min-width: 680px; }
+thead th {
+  font-family: var(--font-disp); font-size: 10px; letter-spacing: 1px; color: var(--amber);
+  text-align: left; padding: 16px 16px; background: var(--indigo-dd); border-bottom: 3px solid var(--indigo);
+}
+tbody td { padding: 15px 16px; font-size: var(--t-lg); border-bottom: 2px solid var(--indigo-dd); vertical-align: middle; }
+tbody tr:hover { background: rgba(91,79,233,.12); }
+tbody tr:last-child td { border-bottom: none; }
+
+/* ============================================================
+   ROOM CARD — struktur lebih jelas
+   ============================================================ */
+.room-card { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+.room-card .thumb {
+  height: 156px; background: linear-gradient(135deg, var(--indigo-dd), #2a2150); position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; border-bottom: 3px solid var(--indigo);
+}
+.room-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.room-card .thumb .ph { width: 50px; height: 50px; color: var(--indigo); }
+.room-card .thumb .corner { position: absolute; top: 12px; right: 12px; }
+.room-card .body { padding: 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.room-card .name { font-family: var(--font-disp); font-size: 13px; letter-spacing: 1px; line-height: 1.5; }
+.room-meta { display: flex; gap: 18px; flex-wrap: wrap; font-size: var(--t-sm); color: var(--muted); }
+.room-meta span { display: inline-flex; align-items: center; gap: 7px; }
+.room-meta svg { width: 16px; height: 16px; color: var(--emerald); }
+.facil { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip { font-size: 16px; padding: 5px 10px; background: var(--indigo-dd); border: 2px solid var(--indigo); color: var(--muted); }
+.room-card .body .actions {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  padding-top: 14px; border-top: 2px solid var(--line); margin-top: auto;
+}
+.room-card .body .actions .btn { width: 100%; justify-content: center; }
+.room-card .body .actions .btn-primary { grid-column: 1 / -1; }
+
+/* ============================================================
+   JADWAL GRID
+   ============================================================ */
+.jadwal { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px,1fr)); gap: 10px; }
+.slot {
+  border: 2px solid var(--indigo-dd); background: var(--ink); padding: 12px;
+  font-size: var(--t-sm); display: flex; flex-direction: column; gap: 5px; min-height: 72px;
+}
+.slot .jam { font-family: var(--font-disp); font-size: 11px; color: var(--cream); }
+.slot .st { font-family: var(--font-disp); font-size: 9px; letter-spacing: 1px; }
+.slot .slot-note { font-size: 13px; color: var(--muted); }
+.slot.free { border-color: var(--emerald); cursor: pointer; }
+.slot.free:hover { background: rgba(63,217,138,.12); }
+.slot.free .st { color: var(--emerald); }
+.slot.booked { border-color: var(--pink); background: rgba(255,93,143,.08); }
+.slot.booked .st { color: var(--pink); }
+.slot.pending { border-color: var(--amber); background: rgba(255,178,62,.08); }
+.slot.pending .st { color: var(--amber); }
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+#toasts { position: fixed; right: 18px; bottom: 18px; z-index: 200; display: flex; flex-direction: column; gap: 12px; }
+.toast {
+  display: flex; align-items: center; gap: 12px; min-width: 260px; max-width: 360px;
+  background: var(--ink-2); border: 3px solid var(--emerald); box-shadow: 5px 5px 0 var(--ink);
+  padding: 15px 17px; font-size: var(--t-base);
+  animation: toastIn .25s steps(4);
+}
+.toast.bad  { border-color: var(--pink); }
+.toast.warn { border-color: var(--amber); }
+.toast.info { border-color: var(--indigo); }
+.toast svg { width: 22px; height: 22px; color: var(--emerald); flex: none; }
+.toast.bad svg { color: var(--pink); } .toast.warn svg { color: var(--amber); } .toast.info svg { color: var(--indigo); }
+@keyframes toastIn { from { transform: translateY(20px); opacity: 0; } }
+
+/* ============================================================
+   MODAL / DRAWER
+   ============================================================ */
+.overlay { position: fixed; inset: 0; z-index: 150; background: rgba(13,10,24,.82); display: none; align-items: center; justify-content: center; padding: 20px; }
+.overlay.show { display: flex; }
+.modal { width: min(96vw, 720px); max-height: 90vh; overflow: auto; }
+
+/* ============================================================
+   AUTH PAGES
+   ============================================================ */
+.auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.auth-card { width: min(94vw, 440px); }
+.auth-logo { text-align: center; margin-bottom: 26px; }
+.auth-logo .lk { font-family: var(--font-disp); font-size: 26px; letter-spacing: 1px; text-shadow: 3px 3px 0 var(--indigo), 6px 6px 0 var(--indigo-dd); }
+.auth-logo .lk span { color: var(--amber); }
+.auth-logo p { font-size: var(--t-sm); color: var(--muted); margin-top: 14px; letter-spacing: 2px; }
+.auth-foot { text-align: center; margin-top: 20px; font-size: var(--t-base); color: var(--muted); }
+
+/* ============================================================
+   MISC
+   ============================================================ */
+.divider { height: 3px; background: var(--line); border: none; margin: 20px 0; }
+.flex { display: flex; } .between { justify-content: space-between; } .center { align-items: center; }
+.gap { gap: 12px; } .wrap-it { flex-wrap: wrap; }
+.mt { margin-top: 18px; } .mb { margin-bottom: 18px; }
+.tag-time { font-family: var(--font-disp); font-size: 11px; color: var(--emerald); }
+
+@media (max-width: 860px) {
+  .nav-links, .nav-user { display: none; }
+  .nav-links.open { display: flex; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; background: var(--ink); border-bottom: 4px solid var(--indigo); padding: 10px; }
+  .nav-toggle { display: inline-flex; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+/* ============================================================
+   ROOM DETAIL MODAL + GALLERY
+   ============================================================ */
+.room-card .name { cursor: pointer; }
+.room-card .name:hover { color: var(--amber); }
+.room-card .thumb { cursor: pointer; }
+
+.detail-gallery { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+.detail-main {
+  width: 100%; height: 300px; background: var(--indigo-dd); border: 3px solid var(--indigo);
+  display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;
+}
+.detail-main img { width: 100%; height: 100%; object-fit: cover; }
+.detail-main .ph { width: 64px; height: 64px; color: var(--indigo); }
+.detail-main .nofoto {
+  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+  font-family: var(--font-disp); font-size: 9px; letter-spacing: 1px; color: var(--muted);
+  background: rgba(20,17,31,.8); padding: 6px 10px;
+}
+.detail-thumbs { display: flex; gap: 10px; flex-wrap: wrap; }
+.detail-thumb {
+  width: 88px; height: 64px; background: var(--indigo-dd); border: 3px solid var(--indigo);
+  cursor: pointer; overflow: hidden; flex: none; display: flex; align-items: center; justify-content: center;
+  transition: border-color .12s, transform .08s steps(2);
+}
+.detail-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.detail-thumb .ph { width: 22px; height: 22px; color: var(--indigo); }
+.detail-thumb:hover { transform: translate(-1px,-1px); }
+.detail-thumb.active { border-color: var(--amber); }
+
+.detail-info { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+.detail-info .box { background: var(--ink); border: 2px solid var(--line); padding: 14px; }
+.detail-info .box .k { font-family: var(--font-disp); font-size: 9px; letter-spacing: 1px; color: var(--amber); margin-bottom: 8px; }
+.detail-info .box .v { font-size: var(--t-lg); display: flex; align-items: center; gap: 8px; }
+.detail-info .box .v svg { width: 18px; height: 18px; color: var(--emerald); }
+.detail-desc { font-size: var(--t-lg); line-height: 1.5; color: var(--cream); margin-bottom: 18px; }
+@media (max-width: 560px) { .detail-info { grid-template-columns: 1fr; } .detail-main { height: 200px; } }
+
+/* ============================================================
+   PAGE BACKGROUND LAYER (subtle, di belakang konten)
+   Aktif otomatis bila body punya atribut data-bg.
+   Jika file gambar belum ada, layer tetap kosong (aman).
+   ============================================================ */
+/* ============================================================
+   PAGE BACKGROUND — gambar dipasang langsung di body[data-bg]
+   (lihat aturan body[data-bg] di atas). Layer grid tetap via
+   body::before. Tidak perlu pseudo-element tambahan.
+   ============================================================ */
+
+/* ============================================================
+   EMBED MODE — saat dashboard tampil di dalam layar laptop
+   (iframe pada reservasi-stage). Lebih ringkas, nav disederhanakan.
+   ============================================================ */
+html.embed .nav { padding: 10px 14px; justify-content: center !important; }
+html.embed .nav-user { display: none !important; }
+html.embed .brand { display: none !important; }                 /* logo sudah ada di luar layar laptop */
+html.embed .nav-toggle { display: none !important; }
+html.embed .nav-links { position: static !important; transform: none !important; margin: 0 auto !important; display: flex !important; justify-content: center !important; width: auto !important; gap: 20px !important; }
+html.embed .wrap { padding: 18px 16px 40px; }
+html.embed .page-head { margin-bottom: 18px; padding-bottom: 14px; }
+html.embed .h-xl { font-size: 18px; }
+html.embed .grid { gap: 12px; }
+html.embed .card { padding: 14px; box-shadow: 3px 3px 0 var(--ink); }
+html.embed .page-bg { display: none; }   /* sudah ada latar laptop, hindari dobel */
+html.embed body { background: var(--ink); }
+
+/* ============================================================
+   BOARD MODE — saat jadwal tampil di permukaan papan tulis
+   (iframe jadwal.html?embed=1&board=1 pada reservasi-stage).
+   Transparan agar papan hijau di belakang terlihat; teks & slot
+   digayakan seperti tulisan kapur.
+   ============================================================ */
+html.embed.board, html.embed.board body { background: transparent !important; }
+html.embed.board .nav { display: none; }
+html.embed.board .wrap { padding: 64px 10px 16px; max-width: 100%; }
+html.embed.board .page-head { margin-bottom: 8px; padding-bottom: 6px; border: none; }
+html.embed.board .crumb { display: none; }
+html.embed.board .badge-info { display: none; }
+html.embed.board .card { background: transparent; border: none; box-shadow: none; padding: 4px 0; }
+html.embed.board .card-head { border-bottom: 1px dashed rgba(234,255,240,.3); }
+/* warna kapur untuk teks umum */
+html.embed.board .h-xl, html.embed.board .card-title,
+html.embed.board .muted, html.embed.board label,
+html.embed.board .slot .jam { color: #eafff0; }
+html.embed.board .h-xl { font-size: 18px; text-shadow: 1px 1px 0 rgba(0,0,0,.45); }
+html.embed.board .card-title svg { color: #bff7d2; }
+/* kontrol (pilih ruangan/tanggal) bergaya kapur */
+html.embed.board .input, html.embed.board .select {
+  background: rgba(255,255,255,.06); color: #eafff0; border-color: rgba(234,255,240,.4);
+}
+/* ---- AGENDA PAPAN: jadwal sebagai baris kapur yang mengisi seluruh papan ----
+   Tiap baris: WAKTU  ·  STATUS  ········  keterangan. Baris di-stretch (flex:1)
+   agar 07:00–20:00 memenuhi tinggi papan, bukan menggerombol di atas. */
+html.embed.board .wrap { display: flex; flex-direction: column; min-height: 100vh; }
+html.embed.board .card:has(.jadwal) { flex: 1; display: flex; flex-direction: column; }
+html.embed.board .jadwal { display: flex; flex-direction: column; gap: 0; flex: 1; }
+
+html.embed.board .slot {
+  flex: 1; flex-direction: row; align-items: center; gap: 16px;
+  min-height: 34px; padding: 4px 2px;
+  background: transparent !important; border: none;
+  border-bottom: 2px dotted rgba(234,255,240,.2);
+  cursor: default;
+}
+html.embed.board .slot:last-child { border-bottom: none; }
+html.embed.board .slot .jam { min-width: 68px; font-size: 14px; color: #ffffff; }
+html.embed.board .slot .st {
+  font-size: 9px; letter-spacing: 1px; padding: 4px 9px;
+  border: 2px solid currentColor; line-height: 1; flex: none;
+}
+html.embed.board .slot .slot-note {
+  margin-left: auto; text-align: right; font-size: 15px; color: #d8ecdf;
+}
+/* warna kapur per status */
+html.embed.board .slot.free .st  { color: #9ff5bd; }
+html.embed.board .slot.pending .st { color: #ffd98c; }
+html.embed.board .slot.booked .st  { color: #ff9db8; }
+html.embed.board .slot.pending .slot-note { color: #ffe6b3; }
+html.embed.board .slot.booked .slot-note  { color: #ffc2d2; }
+html.embed.board .slot.free    { border-bottom-color: rgba(159,245,189,.30); }
+html.embed.board .slot.pending { border-bottom-color: rgba(255,217,140,.40); }
+html.embed.board .slot.booked  { border-bottom-color: rgba(255,157,184,.40); }
