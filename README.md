@@ -1,11 +1,14 @@
-# 🏛️ RuangKita — Sistem Reservasi Ruang & Laboratorium
+# RuangKita — Sistem Reservasi Ruang & Laboratorium
 
 Tugas Besar **Pemrograman Web 2 — Paket 2**.
 Aplikasi web reservasi ruang kelas & laboratorium berbasis slot waktu, dengan
 **validasi bentrok jadwal realtime** (Livewire) dan **landing page lorong
 kampus interaktif** bergaya pixel-art / CRT (stop-motion frame).
 
-## ✨ Fitur Utama
+## Video Demo
+https://youtu.be/vm-TbcmBu3M
+
+## Fitur Utama
 
 - **Landing lorong interaktif** (`/`) — pilih pintu Kelas/Aula atau Lab, animasi
   stop-motion, lalu masuk ke sistem.
@@ -16,11 +19,11 @@ kampus interaktif** bergaya pixel-art / CRT (stop-motion frame).
 - **Panel admin**: CRUD ruangan + fasilitas (inline), approval reservasi, ringkasan.
 - **Auth + role** (admin / user) dengan proteksi route via middleware.
 
-## 🧱 Stack
+## Stack
 
 Laravel 13 · Livewire 4 · MySQL/MariaDB · Tailwind CSS (Vite) · CSS pixel-art kustom · Lucide icons
 
-## 🗄️ Skema Database
+## Skema Database
 
 | Tabel | Inti |
 |---|---|
@@ -32,7 +35,7 @@ Laravel 13 · Livewire 4 · MySQL/MariaDB · Tailwind CSS (Vite) · CSS pixel-ar
 Relasi: `Ruangan hasMany Fasilitas/Reservasi`, `User hasMany Reservasi`,
 `Reservasi belongsTo Ruangan/User`.
 
-## 🚀 Instalasi
+## Instalasi
 
 ```bash
 composer install
@@ -52,7 +55,7 @@ php artisan serve
 > sistem belum mengaktifkannya, set `PHP_INI_SCAN_DIR` ke folder yang berisi
 > `extension=pdo_mysql`, atau aktifkan langsung di `php.ini`.
 
-## 👤 Akun Demo (password: `password`)
+## Akun Demo (password: `password`)
 
 | Email | Peran | Masuk ke |
 |---|---|---|
@@ -61,7 +64,7 @@ php artisan serve
 
 User lain: `budi@`, `sari@`, `dewi@`, `andi@ruangkita.test`.
 
-## 🗺️ Rute Utama
+## Rute Utama
 
 | Rute | Komponen | Akses |
 |---|---|---|
@@ -75,12 +78,12 @@ User lain: `budi@`, `sari@`, `dewi@`, `andi@ruangkita.test`.
 | `/admin` | `Admin\AdminPanel` (CRUD + approval) | admin |
 | `/admin-stage` | Ruang admin interaktif | admin |
 
-## 🧩 Komponen Livewire
+## Komponen Livewire
 
 `RuanganFilter` · `ReservasiForm` · `JadwalHarian` · `ReservasiSaya` ·
 `Admin\AdminPanel`.
 
-## ✅ Test
+## Test
 
 ```bash
 php artisan test
