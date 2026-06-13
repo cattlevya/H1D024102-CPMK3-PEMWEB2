@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rtk ls *)",
+      "Bash(rtk grep *)",
+      "Bash(rtk init *)",
+      "Bash(rtk --version)",
+      "Bash(rtk gain *)",
+      "Bash(php --version)",
+      "Bash(composer --version)",
+      "Bash(npm --version)",
+      "Bash(mysql --version)",
+      "Bash(mariadb --version)",
+      "Bash(laravel --version)",
+      "Bash(rtk curl *)",
+      "Bash(mariadb -u root -e \"SELECT VERSION\\(\\);\")",
+      "Bash(rtk read *)",
+      "Bash(rtk du *)",
+      "Bash(rtk wc *)"
+    ]
+  }
+}
